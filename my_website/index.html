@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah Davis | Family Office Manager</title>
+    <!-- 1. 引入 Supabase 的“大脑”连接器 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Times New Roman', serif; margin: 0; background: #fff; color: #333; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 50px 20px; }
+        header { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 30px; }
+        h1 { font-size: 3rem; margin-bottom: 10px; letter-spacing: 2px; }
+        .subtitle { color: #c5a059; font-weight: bold; text-transform: uppercase; }
+        
+        /* 动态内容展示区 */
+        #content-section { margin-top: 40px; }
+        .content-block { margin-bottom: 40px; }
+        .content-block h2 { border-left: 4px solid #c5a059; padding-left: 15px; font-size: 1.5rem; }
+        
+        /* 加载动画 */
+        #loader { text-align: center; color: #999; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 id="page-title">Sarah Davis</h1>
+            <p class="subtitle">Investor · Family Office Executive · Strategic Capital Partner</p>
+        </header>
+
+        <div id="loader">正在同步 Supabase 后端数据...</div>
+
+        <div id="content-section">
+            <!-- 这里的数据会从你的 Supabase 数据库动态加载出来 -->
+        </div>
+
+        <footer style="margin-top: 100px; text-align: center; font-size: 0.8rem; color: #999;">
+            © 2026 Sarah Davis | Data synced from Supabase
+        </footer>
+    </div>
+
+   <script>
+    // 你的配置信息
+    const SUPABASE_URL = 'https://dpzmvzdyndhfbtzzakjx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_OE3Cr0Ka27rlb6vLV7cNNw_w6M_v9_W'; 
+
+    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function loadSiteData() {
+        const { data, error } = await _supabase.from('site_content').select('*');
+        const loader = document.getElementById('loader');
+        const section = document.getElementById('content-section');
+
+        if (error) {
+            loader.innerText = "出错了: " + error.message;
+            return;
+        }
+
+        if (data && data.length > 0) {
+            loader.style.display = 'none';
+            section.innerHTML = ''; 
+
+            data.forEach(item => {
+                const block = document.createElement('div');
+                block.className = 'content-block';
+                
+                // 核心改动：如果有图片地址，就显示图片
+                let imgHtml = '';
+                if (item.image_url) {
+                    imgHtml = `<img src="${item.image_url}" alt="${item.title}" style="width:100%; border-radius:12px; margin-bottom:20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">`;
+                }
+                
+                block.innerHTML = `
+                    ${imgHtml}
+                    <h2>${item.title}</h2>
+                    <p>${item.content}</p>
+                `;
+                section.appendChild(block);
+            });
+        }
+    }
+    loadSiteData();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+:root {
+    --primary: #1a1a1a;
+    --accent: #c5a059; /* 金色，代表葡萄酒与财富管理 */
+    --text: #333;
+    --light: #f4f4f4;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0; line-height: 1.6; color: var(--text);
+    scroll-behavior: smooth;
+}
+
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 10%; background: #fff; position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav ul { display: flex; list-style: none; }
+nav ul li { margin-left: 20px; }
+nav ul li a { text-decoration: none; color: var(--primary); font-weight: bold; }
+
+.admin-btn { background: var(--accent); color: white !important; padding: 5px 15px; border-radius: 5px; }
+
+.hero {
+    height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200');
+    background-size: cover; color: white; display: flex; align-items: center; justify-content: center; text-align: center;
+}
+
+.container { padding: 80px 10%; }
+.profile-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: center; }
+.profile-img img { width: 100%; border-radius: 10px; filter: grayscale(20%); }
+
+.category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.category-card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; transition: 0.3s; }
+.category-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.category-card img { width: 100%; height: 250px; object-fit: cover; }
+.category-card h3, .category-card p { padding: 15px; margin: 0; }
+
+.charity-bg { background: var(--primary); color: white; text-align: center; padding: 100px 10%; }
+blockquote { font-size: 1.5rem; font-style: italic; color: var(--accent); margin-bottom: 20px; }
+
+footer { background: #eee; text-align: center; padding: 40px; }
